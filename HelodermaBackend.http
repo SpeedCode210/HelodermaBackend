@@ -1,0 +1,6 @@
+@HelodermaBackend_HostAddress = http://localhost:5010
+
+GET {{HelodermaBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
