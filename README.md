@@ -15,7 +15,7 @@ HUGGING_FACE_TOKEN=
 ## Sources
 
 ### Data sources for medication denominations
-- 
+- https://platform.who.int/docs/default-source/mca-documents/policy-documents/essential-medicines-and-equipment/DZA-CH-43-01-EMD-2018-fra-List-Essential-Medicines.pdf
 - https://base-donnees-publique.medicaments.gouv.fr/telechargement
 
 ### Data sources for disease denominations
