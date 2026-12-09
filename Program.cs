@@ -58,6 +58,25 @@ app.MapGet("/medication-suggestions/get", (string prefix, int k = 5, string lang
 })
 .WithName("GetMedicationSuggestions");
 
+
+app.MapGet("/medication-suggestions/all", (string language = "any") =>
+{
+    List<string> suggestions = new();
+    foreach (var provider in MedicationProviders)
+    {
+        if ((language == "any" || provider.GetLanguages().Contains(language)) && provider.GetInfo().Status == Status.READY)
+        {
+            foreach (string suggestion in provider.GetElements())
+            {
+                suggestions.Add(suggestion);
+            }
+        }
+    }
+
+    return suggestions;
+})
+.WithName("GetAllMedications");
+
 app.MapGet("/medication-suggestions/status", () =>
 {
     return MedicationProviders.Select(x => x.GetInfo()).ToList();
@@ -92,6 +111,25 @@ app.MapGet("/disease-suggestions/get", (string prefix, int k = 5, string languag
     return suggestions;
 })
 .WithName("GetDiseaseSuggestions");
+
+app.MapGet("/disease-suggestions/all", (string language = "any") =>
+{
+    List<string> suggestions = new();
+    foreach (var provider in DiseaseProviders)
+    {
+
+        if ((language == "any" || provider.GetLanguages().Contains(language)) && provider.GetInfo().Status == Status.READY)
+        {
+            foreach (string suggestion in provider.GetElements())
+            {
+                suggestions.Add(suggestion);
+            }
+        }
+    }
+
+    return suggestions;
+})
+.WithName("GetAllDiseases");
 
 app.MapGet("/disease-suggestions/status", () =>
 {
